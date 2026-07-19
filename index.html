@@ -1,134 +1,396 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>The Gift of Badger｜獾的禮物</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>愛與關懷 · 關心朋友 | Caring for Friends</title>
 <style>
-:root{
- --paper:#fffaf0;--ink:#34291f;--green:#64784d;--blue:#357a94;--gold:#e2a326;
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#e8efe4;font-family:Arial,"Noto Sans TC",sans-serif;color:var(--ink)}
-body{display:grid;place-items:center;padding:12px}
-.reader{
- width:min(1400px,96vw);
- aspect-ratio:16/9;
- max-height:94vh;
- background:var(--paper);
- border-radius:24px;
- box-shadow:0 20px 60px rgba(43,54,37,.22);
- overflow:hidden;
- display:grid;
- grid-template-columns:58% 42%;
-}
-.visual{
- min-width:0;min-height:0;background:#e7dfd1;
- display:flex;align-items:center;justify-content:center;
-}
-.visual img{
- width:100%;height:100%;object-fit:contain;display:block;background:#efe7d8;
-}
-.panel{
- min-width:0;min-height:0;
- padding:clamp(18px,2.4vw,40px);
- display:flex;flex-direction:column;justify-content:center;
- overflow:hidden;
-}
-.topline{
- display:flex;justify-content:space-between;align-items:center;gap:12px;
- color:var(--green);font-weight:800;font-size:clamp(13px,1.2vw,18px);
-}
-.page-no{background:var(--green);color:white;padding:8px 13px;border-radius:999px;white-space:nowrap}
-h1{
- margin:10px 0 2px;font-size:clamp(26px,3.2vw,54px);line-height:1.08;
-}
-.zh-title{font-size:clamp(15px,1.5vw,22px);color:#7a6b5d;margin-bottom:clamp(16px,2vw,28px)}
-.speaker{font-size:clamp(18px,1.8vw,28px);font-weight:900;color:#8d5b26;margin-bottom:10px}
-.en{
- font-size:clamp(25px,3.1vw,52px);
- line-height:1.22;font-weight:900;
- overflow-wrap:anywhere;
-}
-.zh{
- font-size:clamp(15px,1.55vw,23px);
- line-height:1.6;color:#675b50;margin-top:clamp(12px,1.8vw,24px)
-}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(18px,2vw,30px)}
-button{
- flex:1 1 30%;border:0;border-radius:999px;padding:12px 14px;
- font-size:clamp(13px,1.15vw,17px);font-weight:800;color:#fff;cursor:pointer
-}
-.prev{background:#8a7a69}.listen{background:var(--gold);color:#3a2a12}.next{background:var(--blue)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.tip{margin-top:10px;color:#7f776f;font-size:12px}
-@media (max-width:900px){
- body{padding:0}
- .reader{
-   width:100vw;min-height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;
-   grid-template-columns:1fr;grid-template-rows:minmax(40vh,48vh) auto;
- }
- .visual img{object-fit:contain}
- .panel{padding:20px 18px;justify-content:flex-start}
- .en{font-size:clamp(28px,7vw,44px)}
- .controls{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 24%);padding-top:20px}
-}
+  :root{
+    --coral:#F96167; --navy:#2F3C7E; --gold:#EE9B2E;
+    --peach:#FBE3DA; --sand:#FBEFD8; --cream:#FFFAF4;
+    --ink:#3A2A28; --muted:#8A7A72; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+    background:var(--cream); color:var(--ink); min-height:100vh;
+    display:flex; flex-direction:column;
+  }
+  header{
+    background:var(--navy); color:#fff; padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  header h1{font-size:1.05rem;font-weight:700}
+  header .en{font-size:.8rem;color:var(--gold);font-style:italic}
+  .menu-btn{
+    background:rgba(255,255,255,.15); color:#fff; border:0; border-radius:8px;
+    padding:8px 14px; font-size:.85rem; cursor:pointer; font-family:inherit;
+  }
+  .menu-btn:hover{background:rgba(255,255,255,.28)}
+  nav#toc{
+    display:none; background:#3E4C8E; padding:10px 20px 16px;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px;
+  }
+  nav#toc.open{display:grid}
+  nav#toc button{
+    background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:8px;
+    padding:9px 12px; text-align:left; font-size:.82rem; cursor:pointer; font-family:inherit;
+  }
+  nav#toc button:hover{background:var(--coral)}
+  main{flex:1; display:flex; align-items:flex-start; justify-content:center; padding:22px 16px 90px}
+  .slide{display:none; width:100%; max-width:1000px; animation:fade .28s ease}
+  .slide.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2{font-size:1.9rem; color:var(--navy); line-height:1.25}
+  .sub{font-size:1rem; color:var(--coral); font-style:italic; margin:4px 0 20px}
+  .card{background:var(--white); border-radius:16px; padding:22px; box-shadow:0 3px 14px rgba(180,150,135,.18); margin-bottom:14px}
+  .card.sand{background:var(--sand)} .card.peach{background:var(--peach)}
+  .card.navy{background:var(--navy); color:#fff} .card.navy h3{color:var(--gold)}
+  h3{font-size:1.15rem; color:var(--coral); margin-bottom:12px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:760px){ .grid2,.grid3{grid-template-columns:1fr} h2{font-size:1.5rem} }
+  ul{list-style:none}
+  li{display:flex; gap:11px; align-items:flex-start; padding:7px 0; line-height:1.55}
+  .dot{
+    flex:0 0 26px; height:26px; border-radius:50%; background:var(--coral); color:#fff;
+    font-size:.78rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .dot.gold{background:var(--gold)} .dot.navy{background:var(--navy)} .dot.muted{background:var(--muted)}
+  .en-in{color:var(--coral); font-style:italic; font-size:.86rem; margin-left:5px}
+  .pat{padding:9px 0; border-bottom:1px dashed #E4D6CB}
+  .pat:last-child{border:0}
+  .pat b{color:var(--coral); font-size:1.05rem}
+  .pat span{display:block; font-size:.9rem; color:var(--ink); margin-top:2px}
+  .cover{
+    background:var(--navy); color:#fff; border-radius:20px; padding:44px 34px; position:relative; overflow:hidden;
+  }
+  .cover .kicker{color:var(--sand); letter-spacing:2px; font-size:.9rem}
+  .cover h2{color:#fff; font-size:2.9rem; margin:10px 0 6px}
+  .cover .big-en{color:var(--gold); font-size:1.5rem; font-style:italic}
+  .cover p{color:var(--sand); margin-top:12px}
+  .cover .meta{margin-top:22px; background:#3E4C8E; border-radius:10px; padding:12px 16px; font-size:.86rem; display:inline-block}
+  .blob{position:absolute; border-radius:50%; opacity:.9}
+  .b1{width:210px;height:210px;background:var(--coral);top:-70px;right:-50px}
+  .b2{width:140px;height:140px;background:var(--gold);bottom:-60px;right:60px}
+  .face{width:70px;height:70px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff}
+  .center{text-align:center}
+  .tier-head{border-radius:12px; padding:12px 16px; color:#fff; margin:-22px -22px 14px; border-radius:16px 16px 0 0}
+  .quote{background:var(--sand); border-radius:14px; padding:18px 22px; margin-bottom:14px}
+  .quote b{color:var(--navy); font-size:1.1rem}
+  footer{
+    position:fixed; bottom:0; left:0; right:0; background:rgba(255,250,244,.96);
+    border-top:1px solid #EADFD5; padding:10px 18px; display:flex; align-items:center; justify-content:center; gap:14px;
+    backdrop-filter:blur(6px);
+  }
+  footer button{
+    background:var(--coral); color:#fff; border:0; border-radius:10px; padding:11px 22px;
+    font-size:.95rem; cursor:pointer; font-family:inherit; font-weight:700;
+  }
+  footer button:disabled{background:#DFD2C8; cursor:default}
+  #counter{font-size:.9rem; color:var(--muted); min-width:74px; text-align:center}
+  .src{font-size:.75rem;color:var(--muted);text-align:center;padding:6px 16px 0}
 </style>
 </head>
 <body>
-<main class="reader">
-<section class="visual"><img id="image" alt=""></section>
-<section class="panel">
-  <div class="topline">
-    <div id="scene"></div>
-    <div class="page-no" id="pageNo"></div>
+
+<header>
+  <div>
+    <h1>愛與關懷 · 關心朋友</h1>
+    <div class="en">Caring for Friends — 中年級 · 40 分鐘 · 英文約 30%</div>
   </div>
-  <h1 id="title"></h1>
-  <div class="zh-title" id="zhTitle"></div>
-  <div class="speaker" id="speaker"></div>
-  <div class="en" id="en"></div>
-  <div class="zh" id="zh"></div>
-  <div class="controls">
-    <button class="prev" id="prev">上一頁 Previous</button>
-    <button class="listen" id="listen">朗讀 Listen</button>
-    <button class="next" id="next">下一頁 Next</button>
-  </div>
-  <div class="tip">左右方向鍵翻頁，空白鍵朗讀。</div>
-</section>
+  <button class="menu-btn" onclick="document.getElementById('toc').classList.toggle('open')">目錄 Menu</button>
+</header>
+<nav id="toc"></nav>
+
+<main id="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <div class="cover">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="kicker">美德實踐 · 愛與關懷</div>
+      <h2>關心朋友</h2>
+      <div class="big-en">Caring for Friends</div>
+      <p>真正的好朋友,會互相關心、互相幫忙 · A good friend cares.</p>
+      <div class="meta">中年級（3–4 年級） ｜ 40 分鐘 ｜ 英文約 30%</div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <h2>引導活動:我的好朋友</h2>
+    <div class="sub">Warm-up — My Good Friend</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>想一想、說一說</h3>
+        <ul>
+          <li><span class="dot gold">1</span><div><b>在家裡,你做過什麼事關心家人?</b></div></li>
+          <li><span class="dot gold">2</span><div><b>選朋友的時候,什麼最重要?</b></div></li>
+          <li><span class="dot gold">3</span><div><b>什麼其實不重要?</b>一起排排看</div></li>
+        </ul>
+      </div>
+      <div class="card sand">
+        <h3>課堂英文句型</h3>
+        <div class="pat"><b>Who is your friend?</b><span>誰是你的朋友?</span></div>
+        <div class="pat"><b>A good friend is ___.</b><span>好朋友是___的。</span></div>
+        <div class="pat"><b>This is important.</b><span>這很重要。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <h2>今日學習目標</h2>
+    <div class="sub">Today's Learning Goals</div>
+    <div class="card">
+      <ul>
+        <li><span class="dot">學</span><div><b>內容理解</b>　學生能夠<b>說出真正好朋友的特徵</b></div></li>
+        <li><span class="dot">學</span><div><b>情緒覺察</b>　學生能夠<b>分辨朋友是開心還是傷心</b></div></li>
+        <li><span class="dot">學</span><div><b>語言學習</b>　學生能夠<b>運用關心朋友的雙語句型</b></div></li>
+        <li><span class="dot">學</span><div><b>實作表達</b>　學生能夠<b>用實際行動與話語關心朋友</b></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <h2>關鍵詞彙</h2>
+    <div class="sub">Key Words — 中文 ｜ English ｜ Example</div>
+    <div class="grid2">
+      <div class="card">
+        <ul>
+          <li><span class="dot gold">F</span><div><b>朋友 friend</b><span class="en-in">You are my friend.</span></div></li>
+          <li><span class="dot gold">C</span><div><b>關心 care</b><span class="en-in">I care about you.</span></div></li>
+          <li><span class="dot gold">K</span><div><b>親切 kind</b><span class="en-in">Be kind to others.</span></div></li>
+          <li><span class="dot gold">H</span><div><b>誠實 honest</b><span class="en-in">A friend is honest.</span></div></li>
+          <li><span class="dot gold">S</span><div><b>分享 share</b><span class="en-in">Let's share the toys.</span></div></li>
+        </ul>
+      </div>
+      <div class="card sand">
+        <ul>
+          <li><span class="dot navy">L</span><div><b>聆聽 listen</b><span class="en-in">I listen to you.</span></div></li>
+          <li><span class="dot navy">H</span><div><b>幫忙 help</b><span class="en-in">Do you need help?</span></div></li>
+          <li><span class="dot navy">S</span><div><b>傷心 sad</b><span class="en-in">Are you sad?</span></div></li>
+          <li><span class="dot navy">F</span><div><b>感受 feelings</b><span class="en-in">Care about feelings.</span></div></li>
+          <li><span class="dot navy">T</span><div><b>一起 together</b><span class="en-in">Let's play together.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <h2>什麼才是真正的好朋友?</h2>
+    <div class="sub">What Makes a Good Friend?</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>重要 ★ Important</h3>
+        <ul>
+          <li><span class="dot">✓</span><div><b>他對人親切</b><span class="en-in">kind</span></div></li>
+          <li><span class="dot">✓</span><div><b>他很誠實</b><span class="en-in">honest</span></div></li>
+          <li><span class="dot">✓</span><div><b>他關心我</b><span class="en-in">cares about me</span></div></li>
+          <li><span class="dot">✓</span><div><b>他會聽我說話</b><span class="en-in">listens</span></div></li>
+          <li><span class="dot">✓</span><div><b>我有困難,他會幫我</b><span class="en-in">helps me</span></div></li>
+        </ul>
+      </div>
+      <div class="card sand">
+        <h3 style="color:var(--muted)">其實不重要 Not so important</h3>
+        <ul>
+          <li><span class="dot muted">?</span><div><b>他有一台 iPad</b><span class="en-in">an iPad</span></div></li>
+          <li><span class="dot muted">?</span><div><b>他的書包跟我一樣</b><span class="en-in">same bag</span></div></li>
+          <li><span class="dot muted">?</span><div><b>他跟我喜歡同樣的遊戲</b><span class="en-in">same game</span></div></li>
+        </ul>
+        <p style="margin-top:12px;font-style:italic;color:var(--navy)">真正的朋友會互相尊重、分享、支持,不讓朋友孤單。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <h2>朋友現在的心情?</h2>
+    <div class="sub">How Does My Friend Feel?</div>
+    <div class="grid3">
+      <div class="card center"><div class="face" style="background:#F2A93B">＾‿＾</div><b style="font-size:1.15rem">開心 Happy</b><p style="color:var(--muted);margin-top:6px">微笑、想一起玩</p></div>
+      <div class="card center"><div class="face" style="background:#6C7BB5">︵</div><b style="font-size:1.15rem">傷心 Sad</b><p style="color:var(--muted);margin-top:6px">低頭、一個人、想哭</p></div>
+      <div class="card center"><div class="face" style="background:#E06A5E">▸◂</div><b style="font-size:1.15rem">生氣 Angry</b><p style="color:var(--muted);margin-top:6px">皺眉、不說話</p></div>
+    </div>
+    <p class="center" style="font-style:italic;color:var(--navy);margin-top:10px">怎麼看出來?看看朋友的表情、動作,還有他一個人或跟大家在一起。</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <h2>操場上的情境</h2>
+    <div class="sub">On the Playground</div>
+    <div class="grid2">
+      <div class="card navy">
+        <p style="font-size:1.15rem;line-height:1.7">在操場上,你看到一位朋友看起來很傷心,一個人坐著。<br><br>可是你選擇跟別人玩,沒有過去關心他……</p>
+        <div style="background:var(--gold);color:var(--navy);border-radius:10px;padding:12px 16px;margin-top:18px">
+          <b>How would your friend feel?</b> 朋友會有什麼感受?
+        </div>
+      </div>
+      <div class="card peach">
+        <h3>一起想一想</h3>
+        <ul>
+          <li><span class="dot">·</span><div>朋友心裡會怎麼想?</div></li>
+          <li><span class="dot">·</span><div>他可能覺得沒有人在乎他。</div></li>
+          <li><span class="dot">·</span><div>如果是你,你希望朋友怎麼做?</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <h2>關心,要有行動!</h2>
+    <div class="sub">Care = Action + Words</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>我可以這樣做</h3>
+        <ul>
+          <li><span class="dot">1</span><div>走過去,坐在他旁邊</div></li>
+          <li><span class="dot">2</span><div>輕聲問他怎麼了</div></li>
+          <li><span class="dot">3</span><div>陪他、聽他說</div></li>
+          <li><span class="dot">4</span><div>邀請他一起玩</div></li>
+          <li><span class="dot">5</span><div>如果嚴重,陪他找老師</div></li>
+        </ul>
+      </div>
+      <div class="card sand">
+        <h3 style="color:var(--navy)">關心的雙語句型</h3>
+        <div class="pat"><b>Are you okay?</b><span>你還好嗎?</span></div>
+        <div class="pat"><b>What's wrong?</b><span>怎麼了?</span></div>
+        <div class="pat"><b>Do you need help?</b><span>需要幫忙嗎?</span></div>
+        <div class="pat"><b>I'm here for you.</b><span>我在你身邊。</span></div>
+        <div class="pat"><b>Let's play together!</b><span>一起玩吧!</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <h2>角色扮演:我關心你</h2>
+    <div class="sub">Role-play — I Care About You</div>
+    <div class="card">
+      <ul>
+        <li><span class="dot">1</span><div><b>兩兩配對</b>　左邊當「傷心的朋友」,右邊當「想關心的同學」。</div></li>
+        <li><span class="dot">2</span><div><b>想一想</b>　關心的同學會說什麼、做什麼?傷心的朋友有什麼反應?</div></li>
+        <li><span class="dot">3</span><div><b>演出來</b>　用今天的句型:<i>Are you okay? / I'm here for you.</i>（約 3 分鐘）</div></li>
+        <li><span class="dot">4</span><div><b>交換角色</b>　換邊再演一次,想出更多關心的方式。</div></li>
+      </ul>
+    </div>
+    <div class="card peach">
+      <h3>演完分享</h3>
+      <p>哪些關心行為讓你覺得溫暖?老師把大家的好方法寫上「學校」海報。</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <h2>如果朋友不領情呢?</h2>
+    <div class="sub">What If My Friend Says No?</div>
+    <div class="quote">
+      <b>「我去關心他,他卻兇我怎麼辦?」</b>
+      <p style="margin-top:8px">想一想:他可能只是心情很糟,說話才會不客氣。那不是針對你。</p>
+    </div>
+    <div class="grid3">
+      <div class="card center"><div class="dot" style="margin:0 auto 10px;width:38px;height:38px;flex:none">1</div><b>先不跟他計較</b><p style="color:var(--coral);font-style:italic;margin-top:6px">Don't take it personally.</p></div>
+      <div class="card center"><div class="dot" style="margin:0 auto 10px;width:38px;height:38px;flex:none">2</div><b>之後再試一次</b><p style="color:var(--coral);font-style:italic;margin-top:6px">Give him some time.</p></div>
+      <div class="card center"><div class="dot" style="margin:0 auto 10px;width:38px;height:38px;flex:none">3</div><b>需要時告訴老師</b><p style="color:var(--coral);font-style:italic;margin-top:6px">Tell a teacher if needed.</p></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <h2>分級任務（三種版本,學相同核心）</h2>
+    <div class="sub">Differentiated Tasks — A / B / C</div>
+    <div class="grid3">
+      <div class="card"><div class="tier-head" style="background:#5E8B6F"><b>A 版 · 基礎</b><div style="font-size:.8rem">需要協助的學生</div></div>
+        <p>圖字配對:把心情（happy／sad）和表情配起來</p><p style="margin-top:8px">選出關心朋友的好行為(勾選)</p><p style="margin-top:8px">套用句型:<i>Are you okay?</i></p></div>
+      <div class="card"><div class="tier-head" style="background:#EE9B2E"><b>B 版 · 標準</b><div style="font-size:.8rem">一般程度學生</div></div>
+        <p>寫出當朋友傷心時,你會說的 2 句話(中英各一)</p><p style="margin-top:8px">和同學演一次「我關心你」。</p></div>
+      <div class="card"><div class="tier-head" style="background:#F96167"><b>C 版 · 挑戰</b><div style="font-size:.8rem">能力較佳學生</div></div>
+        <p>寫一個關心朋友的小故事,或設計「班級關懷公約」</p><p style="margin-top:8px">上台用中英文發表並說明理由。</p></div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <h2>學習單 &amp; 生活實踐</h2>
+    <div class="sub">Worksheet &amp; Real Life</div>
+    <div class="grid2">
+      <div class="card">
+        <ul>
+          <li><span class="dot">1</span><div><b>讀一讀</b>　判斷好朋友特徵、朋友的心情</div></li>
+          <li><span class="dot">2</span><div><b>想一想</b>　朋友傷心時,你會怎麼做?為什麼?</div></li>
+          <li><span class="dot">3</span><div><b>雙語練習</b>　<i>Are you ___?</i> ／ care、kind 中英配對</div></li>
+          <li><span class="dot">4</span><div><b>動手做</b>　設計一張「關心小卡」</div></li>
+        </ul>
+      </div>
+      <div class="card navy">
+        <h3>生活實踐</h3>
+        <p>· 這週找一次機會關心一位同學</p>
+        <p style="margin-top:8px">· 回家跟家人分享你做了什麼</p>
+        <p style="margin-top:8px">· 老師看到好行為會私下肯定你</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide">
+    <h2>課程總結 &amp; Exit Ticket</h2>
+    <div class="sub">Wrap-up &amp; Exit Ticket</div>
+    <div class="grid2">
+      <div class="card navy">
+        <h3>今天的收穫</h3>
+        <p style="font-size:1.1rem;line-height:1.75">真正的好朋友,會互相關心。<br><br>我們可以先看出朋友的心情,再用行動和溫柔的話,讓他知道——有人在乎他。</p>
+      </div>
+      <div class="card sand">
+        <h3 style="color:var(--navy)">Exit Ticket（寫在便利貼）</h3>
+        <div class="card" style="padding:14px;margin-bottom:10px"><b>今天我學會了……</b><div style="color:var(--coral);font-style:italic">I learned ___.</div></div>
+        <div class="card" style="padding:14px;margin-bottom:10px"><b>我想關心的一位朋友是……</b><div style="color:var(--coral);font-style:italic">I will care for ___.</div></div>
+        <div class="card" style="padding:14px;margin-bottom:0"><b>我記得的一句英文:</b><div style="color:var(--coral);font-style:italic">One English line: ___.</div></div>
+      </div>
+    </div>
+    <p class="src">素材來源:林文瑛、張郁雯（2023），三好 MVP 課程教案。佛光山文教基金會。</p>
+  </section>
+
 </main>
+
+<footer>
+  <button id="prev" onclick="go(-1)">← 上一頁</button>
+  <span id="counter"></span>
+  <button id="next" onclick="go(1)">下一頁 →</button>
+</footer>
+
 <script>
-const pages=[{"scene": "Cover", "title": "The Gift of Badger", "zh_title": "《獾的禮物》", "speaker": "", "en": "A story about love, friendship, and memories.", "zh": "一個關於愛、友誼與回憶的故事。", "image": "cover.jpg"}, {"scene": "Scene 1", "title": "A Long Goodbye", "zh_title": "第一幕：離別的預感", "speaker": "Mole", "en": "Badger is very old. He knows it is time to say goodbye.", "zh": "老獾好老了，他知道自己快要離開了。", "image": "art_01.jpg"}, {"scene": "Scene 1", "title": "A Long Goodbye", "zh_title": "第一幕：離別的預感", "speaker": "Badger", "en": "My dear friends, I must go. Please take care of everyone.", "zh": "我的好朋友，我要去很遠的地方了。請照顧大家。", "image": "art_02.jpg"}, {"scene": "Scene 1", "title": "A Long Goodbye", "zh_title": "第一幕：離別的預感", "speaker": "Mole", "en": "Don't worry, Badger. I will. That night, Badger was gone. Everyone was very sad.", "zh": "老獾，你放心，我會的。那天晚上，老獾離開了。大家都很難過。", "image": "art_03.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Mole", "en": "Spring comes. We still miss Badger. Fox, do you remember?", "zh": "春天到了，我們還是很想念老獾。狐狸，你記得嗎？", "image": "art_04.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Fox", "en": "Badger taught me how to tie a tie. Relax. Take your time. Thank you, Badger!", "zh": "老獾教我打領帶。放輕鬆，慢慢來。謝謝老獾！", "image": "art_05.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Frog", "en": "Badger taught me to skate. Bend your knees. Glide slowly. I can skate now!", "zh": "老獾教我溜冰。放低重心，慢慢滑。我現在會溜冰了！", "image": "art_06.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Rabbit", "en": "Badger taught me to bake cookies.", "zh": "老獾教我做餅乾。", "image": "art_07.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Rabbit", "en": "Be patient. These cookies are for everyone.", "zh": "要有耐心。這是送給大家的餅乾。", "image": "art_08.jpg"}, {"scene": "Scene 3", "title": "Thank You, Badger", "zh_title": "第三幕：永遠的謝謝", "speaker": "Mole", "en": "Badger is gone, but his love stays with us.", "zh": "老獾雖然離開了，但他的愛一直都在。", "image": "art_09.jpg"}, {"scene": "Scene 3", "title": "Thank You, Badger", "zh_title": "第三幕：永遠的謝謝", "speaker": "Fox, Frog, and Rabbit", "en": "Thank you for teaching me. Thank you for helping me. Thank you for loving us.", "zh": "謝謝你教我。謝謝你鼓勵我。謝謝你愛我們。", "image": "art_10.jpg"}, {"scene": "Scene 3", "title": "Thank You, Badger", "zh_title": "第三幕：永遠的謝謝", "speaker": "All", "en": "As long as we remember, love never disappears!", "zh": "只要我們記得，愛就永遠不會消失！", "image": "art_11.jpg"}, {"scene": "The End", "title": "Thank You, Badger", "zh_title": "故事結束", "speaker": "All", "en": "Everyone bows.", "zh": "大家一起鞠躬。", "image": "art_12.jpg"}];
-let index=0;
-const $=id=>document.getElementById(id);
-function render(){
- const p=pages[index];
- $('image').src=p.image;$('image').alt=p.title;
- $('scene').textContent=p.scene;
- $('pageNo').textContent=(index+1)+' / '+pages.length;
- $('title').textContent=p.title;
- $('zhTitle').textContent=p.zh_title;
- $('speaker').textContent=p.speaker?p.speaker+':':'';
- $('en').textContent=p.en;
- $('zh').textContent=p.zh;
- $('prev').disabled=index===0;
- $('next').disabled=index===pages.length-1;
-}
-function speak(){
- if(!('speechSynthesis' in window)){alert('此瀏覽器不支援語音朗讀。');return}
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(pages[index].en);
- u.lang='en-US';u.rate=.84;u.pitch=1;
- speechSynthesis.speak(u);
-}
-$('prev').onclick=()=>{if(index>0){index--;render()}};
-$('next').onclick=()=>{if(index<pages.length-1){index++;render()}};
-$('listen').onclick=speak;
-document.addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft')$('prev').click();
- if(e.key==='ArrowRight')$('next').click();
- if(e.code==='Space'){e.preventDefault();speak()}
-});
-render();
+  const slides = document.querySelectorAll('.slide');
+  const titles = ["封面","我的好朋友","學習目標","關鍵詞彙","好朋友的特徵","朋友的心情","操場情境","關心要有行動","角色扮演","不領情怎麼辦","分級任務","學習單與實踐","總結 Exit Ticket"];
+  let i = 0;
+
+  const toc = document.getElementById('toc');
+  titles.forEach((t, n) => {
+    const b = document.createElement('button');
+    b.textContent = (n + 1) + '. ' + t;
+    b.onclick = () => { show(n); toc.classList.remove('open'); };
+    toc.appendChild(b);
+  });
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    document.getElementById('counter').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = (i === 0);
+    document.getElementById('next').disabled = (i === slides.length - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function go(d){ show(i + d); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  show(0);
 </script>
 </body>
 </html>
