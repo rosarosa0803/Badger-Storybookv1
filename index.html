@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>The Gift of Badger｜獾的禮物</title>
+<style>
+:root{
+ --paper:#fffaf0;--ink:#34291f;--green:#64784d;--blue:#357a94;--gold:#e2a326;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#e8efe4;font-family:Arial,"Noto Sans TC",sans-serif;color:var(--ink)}
+body{display:grid;place-items:center;padding:12px}
+.reader{
+ width:min(1400px,96vw);
+ aspect-ratio:16/9;
+ max-height:94vh;
+ background:var(--paper);
+ border-radius:24px;
+ box-shadow:0 20px 60px rgba(43,54,37,.22);
+ overflow:hidden;
+ display:grid;
+ grid-template-columns:58% 42%;
+}
+.visual{
+ min-width:0;min-height:0;background:#e7dfd1;
+ display:flex;align-items:center;justify-content:center;
+}
+.visual img{
+ width:100%;height:100%;object-fit:contain;display:block;background:#efe7d8;
+}
+.panel{
+ min-width:0;min-height:0;
+ padding:clamp(18px,2.4vw,40px);
+ display:flex;flex-direction:column;justify-content:center;
+ overflow:hidden;
+}
+.topline{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ color:var(--green);font-weight:800;font-size:clamp(13px,1.2vw,18px);
+}
+.page-no{background:var(--green);color:white;padding:8px 13px;border-radius:999px;white-space:nowrap}
+h1{
+ margin:10px 0 2px;font-size:clamp(26px,3.2vw,54px);line-height:1.08;
+}
+.zh-title{font-size:clamp(15px,1.5vw,22px);color:#7a6b5d;margin-bottom:clamp(16px,2vw,28px)}
+.speaker{font-size:clamp(18px,1.8vw,28px);font-weight:900;color:#8d5b26;margin-bottom:10px}
+.en{
+ font-size:clamp(25px,3.1vw,52px);
+ line-height:1.22;font-weight:900;
+ overflow-wrap:anywhere;
+}
+.zh{
+ font-size:clamp(15px,1.55vw,23px);
+ line-height:1.6;color:#675b50;margin-top:clamp(12px,1.8vw,24px)
+}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(18px,2vw,30px)}
+button{
+ flex:1 1 30%;border:0;border-radius:999px;padding:12px 14px;
+ font-size:clamp(13px,1.15vw,17px);font-weight:800;color:#fff;cursor:pointer
+}
+.prev{background:#8a7a69}.listen{background:var(--gold);color:#3a2a12}.next{background:var(--blue)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.tip{margin-top:10px;color:#7f776f;font-size:12px}
+@media (max-width:900px){
+ body{padding:0}
+ .reader{
+   width:100vw;min-height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;
+   grid-template-columns:1fr;grid-template-rows:minmax(40vh,48vh) auto;
+ }
+ .visual img{object-fit:contain}
+ .panel{padding:20px 18px;justify-content:flex-start}
+ .en{font-size:clamp(28px,7vw,44px)}
+ .controls{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 24%);padding-top:20px}
+}
+</style>
+</head>
+<body>
+<main class="reader">
+<section class="visual"><img id="image" alt=""></section>
+<section class="panel">
+  <div class="topline">
+    <div id="scene"></div>
+    <div class="page-no" id="pageNo"></div>
+  </div>
+  <h1 id="title"></h1>
+  <div class="zh-title" id="zhTitle"></div>
+  <div class="speaker" id="speaker"></div>
+  <div class="en" id="en"></div>
+  <div class="zh" id="zh"></div>
+  <div class="controls">
+    <button class="prev" id="prev">上一頁 Previous</button>
+    <button class="listen" id="listen">朗讀 Listen</button>
+    <button class="next" id="next">下一頁 Next</button>
+  </div>
+  <div class="tip">左右方向鍵翻頁，空白鍵朗讀。</div>
+</section>
+</main>
+<script>
+const pages=[{"scene": "Cover", "title": "The Gift of Badger", "zh_title": "《獾的禮物》", "speaker": "", "en": "A story about love, friendship, and memories.", "zh": "一個關於愛、友誼與回憶的故事。", "image": "cover.jpg"}, {"scene": "Scene 1", "title": "A Long Goodbye", "zh_title": "第一幕：離別的預感", "speaker": "Mole", "en": "Badger is very old. He knows it is time to say goodbye.", "zh": "老獾好老了，他知道自己快要離開了。", "image": "art_01.jpg"}, {"scene": "Scene 1", "title": "A Long Goodbye", "zh_title": "第一幕：離別的預感", "speaker": "Badger", "en": "My dear friends, I must go. Please take care of everyone.", "zh": "我的好朋友，我要去很遠的地方了。請照顧大家。", "image": "art_02.jpg"}, {"scene": "Scene 1", "title": "A Long Goodbye", "zh_title": "第一幕：離別的預感", "speaker": "Mole", "en": "Don't worry, Badger. I will. That night, Badger was gone. Everyone was very sad.", "zh": "老獾，你放心，我會的。那天晚上，老獾離開了。大家都很難過。", "image": "art_03.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Mole", "en": "Spring comes. We still miss Badger. Fox, do you remember?", "zh": "春天到了，我們還是很想念老獾。狐狸，你記得嗎？", "image": "art_04.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Fox", "en": "Badger taught me how to tie a tie. Relax. Take your time. Thank you, Badger!", "zh": "老獾教我打領帶。放輕鬆，慢慢來。謝謝老獾！", "image": "art_05.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Frog", "en": "Badger taught me to skate. Bend your knees. Glide slowly. I can skate now!", "zh": "老獾教我溜冰。放低重心，慢慢滑。我現在會溜冰了！", "image": "art_06.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Rabbit", "en": "Badger taught me to bake cookies.", "zh": "老獾教我做餅乾。", "image": "art_07.jpg"}, {"scene": "Scene 2", "title": "Remembering Badger", "zh_title": "第二幕：回憶的禮物", "speaker": "Rabbit", "en": "Be patient. These cookies are for everyone.", "zh": "要有耐心。這是送給大家的餅乾。", "image": "art_08.jpg"}, {"scene": "Scene 3", "title": "Thank You, Badger", "zh_title": "第三幕：永遠的謝謝", "speaker": "Mole", "en": "Badger is gone, but his love stays with us.", "zh": "老獾雖然離開了，但他的愛一直都在。", "image": "art_09.jpg"}, {"scene": "Scene 3", "title": "Thank You, Badger", "zh_title": "第三幕：永遠的謝謝", "speaker": "Fox, Frog, and Rabbit", "en": "Thank you for teaching me. Thank you for helping me. Thank you for loving us.", "zh": "謝謝你教我。謝謝你鼓勵我。謝謝你愛我們。", "image": "art_10.jpg"}, {"scene": "Scene 3", "title": "Thank You, Badger", "zh_title": "第三幕：永遠的謝謝", "speaker": "All", "en": "As long as we remember, love never disappears!", "zh": "只要我們記得，愛就永遠不會消失！", "image": "art_11.jpg"}, {"scene": "The End", "title": "Thank You, Badger", "zh_title": "故事結束", "speaker": "All", "en": "Everyone bows.", "zh": "大家一起鞠躬。", "image": "art_12.jpg"}];
+let index=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const p=pages[index];
+ $('image').src=p.image;$('image').alt=p.title;
+ $('scene').textContent=p.scene;
+ $('pageNo').textContent=(index+1)+' / '+pages.length;
+ $('title').textContent=p.title;
+ $('zhTitle').textContent=p.zh_title;
+ $('speaker').textContent=p.speaker?p.speaker+':':'';
+ $('en').textContent=p.en;
+ $('zh').textContent=p.zh;
+ $('prev').disabled=index===0;
+ $('next').disabled=index===pages.length-1;
+}
+function speak(){
+ if(!('speechSynthesis' in window)){alert('此瀏覽器不支援語音朗讀。');return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(pages[index].en);
+ u.lang='en-US';u.rate=.84;u.pitch=1;
+ speechSynthesis.speak(u);
+}
+$('prev').onclick=()=>{if(index>0){index--;render()}};
+$('next').onclick=()=>{if(index<pages.length-1){index++;render()}};
+$('listen').onclick=speak;
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')$('prev').click();
+ if(e.key==='ArrowRight')$('next').click();
+ if(e.code==='Space'){e.preventDefault();speak()}
+});
+render();
+</script>
+</body>
+</html>
