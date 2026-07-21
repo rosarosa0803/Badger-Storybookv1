@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英英教材 | 雙語教學資源</title>
+<style>
+  :root{
+    --brown:#5C3A2E; --terra:#B85042; --gold:#D9A55F; --sage:#7FA48C;
+    --navy:#2F3C7E; --teal:#2C7A8C; --coral:#F96167;
+    --sand:#F3E9D6; --cream:#FBF8F1; --ink:#3A2A22; --muted:#8A7A6E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+       background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+
+  .hero{background:var(--brown);color:#fff;padding:52px 26px 60px;position:relative;overflow:hidden;text-align:center}
+  .hero h1{font-size:2.7rem;font-weight:800;position:relative;z-index:1}
+  .hero .en{color:var(--gold);font-size:1.15rem;font-style:italic;margin-top:8px;position:relative;z-index:1}
+  .hero p{color:var(--sand);margin-top:14px;font-size:1rem;position:relative;z-index:1}
+  .blob{position:absolute;border-radius:50%;opacity:.85}
+  .b1{width:230px;height:230px;background:var(--terra);top:-90px;right:-60px}
+  .b2{width:150px;height:150px;background:var(--gold);bottom:-80px;right:120px}
+  .b3{width:180px;height:180px;background:var(--sage);bottom:-110px;left:-50px}
+  @media(max-width:700px){ .hero h1{font-size:1.9rem} .hero{padding:40px 20px 46px} }
+
+  main{flex:1;max-width:1080px;width:100%;margin:0 auto;padding:38px 22px 50px}
+  h2{font-size:1.15rem;color:var(--muted);font-weight:700;margin-bottom:18px;letter-spacing:1px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:18px;padding:26px;
+    box-shadow:0 4px 16px rgba(150,130,120,.16);transition:.18s;border-top:7px solid var(--terra)}
+  a.card:hover{transform:translateY(-5px);box-shadow:0 9px 26px rgba(150,130,120,.26)}
+  a.card.c2{border-top-color:var(--teal)} a.card.c3{border-top-color:var(--coral)}
+  .ico{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+       font-size:1.9rem;margin-bottom:16px;background:var(--sand)}
+  a.card b{font-size:1.45rem;display:block;margin-bottom:4px}
+  a.card .sub{color:var(--terra);font-style:italic;font-size:.95rem;margin-bottom:12px;display:block}
+  a.card.c2 .sub{color:var(--teal)} a.card.c3 .sub{color:var(--coral)}
+  a.card p{color:var(--muted);font-size:.95rem;line-height:1.65}
+  .tag{display:inline-block;background:var(--sand);color:var(--brown);border-radius:14px;
+       padding:4px 12px;font-size:.78rem;font-weight:700;margin:14px 6px 0 0}
+  .go{margin-top:18px;font-weight:800;color:var(--brown)}
+
+  footer{background:var(--sand);padding:22px;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <h1>The Gift of Badger</h1>
+  <div class="en">《獾的禮物》雙語教學資源</div>
+  <p>繪本朗讀 · 分角色劇本 · 跟讀練習</p>
+</div>
+
+<main>
+  <h2>教學資源 RESOURCES</h2>
+  <div class="grid">
+
+    <a class="card" href="badger.html">
+      <div class="ico">📖</div>
+      <b>獾的禮物</b>
+      <span class="sub">The Gift of Badger</span>
+      <p>雙語朗讀劇本,附插圖翻頁。三幕故事講述老獾把本領當成禮物留給朋友,適合分角色演出。</p>
+      <span class="tag">翻頁繪本</span><span class="tag">英文朗讀</span><span class="tag">跨年級</span>
+      <div class="go">開始閱讀 →</div>
+    </a>
+
+    <a class="card c2" href="speak.html">
+      <div class="ico">🔊</div>
+      <b>朗讀小幫手</b>
+      <span class="sub">Read Aloud Helper</span>
+      <p>《獾的禮物》劇本朗讀 App。每個角色有專屬語調,可調語速,還能用麥克風跟讀並自動評分。</p>
+      <span class="tag">分角色語調</span><span class="tag">跟讀練習</span><span class="tag">語速調整</span>
+      <div class="go">開始練習 →</div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  國小雙語教學資源 · 建議使用 Chrome 或 Edge 開啟(朗讀與跟讀功能需要)
+</footer>
+
+</body>
+</html>
