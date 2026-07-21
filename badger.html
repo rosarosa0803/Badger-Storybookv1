@@ -191,37 +191,53 @@ S.together = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">'+
 
 /* ---------- 劇本頁面 ---------- */
 const pages = [
-  {art:'forest',  t:"Badger's Parting Gifts", s:'《獾的禮物》雙語朗讀劇本', role:'Narrator 說書人',
+  {art:'forest',  t:"The Gift of Badger", s:'《獾的禮物》雙語朗讀劇本', role:'Narrator 說書人',
    en:'Long ago, in a green forest, there lived a kind old Badger.',
    zh:'很久以前,在一片綠色的森林裡,住著一隻善良的老獾。'},
 
   {art:'helping', t:'Scene 1', s:'第一幕:智慧的老獾', role:'Narrator 說書人',
-   en:'Badger was old and very wise. Everyone loved him.',
-   zh:'老獾年紀大了,而且很有智慧。大家都愛他。'},
+   en:'Badger was old and very wise.',
+   zh:'老獾年紀大了,而且很有智慧。'},
+
+  {art:'helping', t:'Scene 1', s:'第一幕:智慧的老獾', role:'ALL 全體（比大愛心）',
+   en:'Everyone loved him.',
+   zh:'大家都愛他。'},
 
   {art:'tie',     t:'Scene 1', s:'第一幕:智慧的老獾', role:'Fox 狐狸',
    en:'Badger, can you teach me to tie a tie?',
    zh:'老獾,你可以教我繫領帶嗎?'},
 
   {art:'tie',     t:'Scene 1', s:'第一幕:智慧的老獾', role:'Badger 老獾',
-   en:'Of course, Fox. Look — over, under, and through.',
-   zh:'當然可以,狐狸。看——繞過去、穿下面、再拉出來。'},
+   en:'Of course, Fox. Look—',
+   zh:'當然可以,狐狸。看——'},
+
+  {art:'tie',     t:'Scene 1', s:'第一幕:智慧的老獾', role:'ALL 全體（手比繫領帶）',
+   en:'over, under, and through.',
+   zh:'繞過去、穿下面、再拉出來。'},
 
   {art:'skate',   t:'Scene 1', s:'第一幕:智慧的老獾', role:'Frog 青蛙',
    en:'Badger, teach me to skate!',
    zh:'老獾,教我溜冰!'},
 
   {art:'skate',   t:'Scene 1', s:'第一幕:智慧的老獾', role:'Badger 老獾',
-   en:'Slowly, Frog. One foot, then the other.',
-   zh:'慢慢來,青蛙。先一隻腳,再換另一隻。'},
+   en:'Slowly, Frog.',
+   zh:'慢慢來,青蛙。'},
+
+  {art:'skate',   t:'Scene 1', s:'第一幕:智慧的老獾', role:'ALL 全體（左右踏步）',
+   en:'One foot, then the other.',
+   zh:'先一隻腳,再換另一隻。'},
 
   {art:'bake',    t:'Scene 1', s:'第一幕:智慧的老獾', role:'Rabbit 小兔子',
    en:'Badger, can we bake cookies?',
    zh:'老獾,我們可以烤餅乾嗎?'},
 
   {art:'bake',    t:'Scene 1', s:'第一幕:智慧的老獾', role:'Badger 老獾',
-   en:"Yes, little Rabbit. Let's bake together.",
-   zh:'好啊,小兔子。我們一起烤。'},
+   en:'Yes, little Rabbit.',
+   zh:'好啊,小兔子。'},
+
+  {art:'bake',    t:'Scene 1', s:'第一幕:智慧的老獾', role:'ALL 全體（手比攪拌）',
+   en:"Let's bake together.",
+   zh:'我們一起烤。'},
 
   {art:'evening', t:'Scene 2', s:'第二幕:溫柔的離別', role:'Narrator 說書人',
    en:'One day, Badger felt very tired.',
@@ -232,12 +248,24 @@ const pages = [
    zh:'朋友們,別難過。我會一直在你們心裡。'},
 
   {art:'tunnel',  t:'Scene 2', s:'第二幕:溫柔的離別', role:'Narrator 說書人',
-   en:'That night, Badger went down the Long Tunnel, far, far away.',
-   zh:'那天晚上,老獾走進了長長的隧道,去了很遠、很遠的地方。'},
+   en:'That night, Badger went down the Long Tunnel,',
+   zh:'那天晚上,老獾走進了長長的隧道。'},
 
-  {art:'winter',  t:'Scene 2', s:'第二幕:溫柔的離別', role:'Fox / Frog / Rabbit',
-   en:'I miss Badger. I miss him too. The forest is so quiet now.',
-   zh:'我想念老獾。我也想念他。森林現在好安靜。'},
+  {art:'tunnel',  t:'Scene 2', s:'第二幕:溫柔的離別', role:'ALL 全體（放慢放輕）',
+   en:'far, far away.',
+   zh:'去了很遠、很遠的地方。'},
+
+  {art:'winter',  t:'Scene 2', s:'第二幕:溫柔的離別', role:'Fox 狐狸',
+   en:'I miss Badger.',
+   zh:'我想念老獾。'},
+
+  {art:'winter',  t:'Scene 2', s:'第二幕:溫柔的離別', role:'Frog 青蛙',
+   en:'I miss him, too.',
+   zh:'我也想念他。'},
+
+  {art:'winter',  t:'Scene 2', s:'第二幕:溫柔的離別', role:'Rabbit 小兔子',
+   en:'The forest is so quiet now.',
+   zh:'森林現在好安靜。'},
 
   {art:'spring',  t:'Scene 3', s:'第三幕:春天的禮物', role:'Narrator 說書人',
    en:'Then spring came. The friends sat together and shared their stories.',
@@ -256,12 +284,28 @@ const pages = [
    zh:'老獾教我烤餅乾。'},
 
   {art:'spring',  t:'Scene 3', s:'第三幕:春天的禮物', role:'Narrator 說書人',
-   en:"These skills were Badger's gifts. Badger is gone, but his gifts stay with us.",
-   zh:'這些本領,就是老獾留下的禮物。老獾離開了,但他的禮物留在我們身邊。'},
+   en:"These skills were Badger's gifts.",
+   zh:'這些本領,就是老獾留下的禮物。'},
 
-  {art:'together',t:'Ending', s:'結尾:全體一起 All together', role:'All 全體',
+  {art:'spring',  t:'Scene 3', s:'第三幕:春天的禮物', role:'Fox 狐狸',
+   en:'Badger is gone,',
+   zh:'老獾離開了,'},
+
+  {art:'spring',  t:'Scene 3', s:'第三幕:春天的禮物', role:'Frog 青蛙',
+   en:'but his gifts stay with us.',
+   zh:'但他留下的禮物會一直陪伴著我們。'},
+
+  {art:'together',t:'Scene 3', s:'第三幕:春天的禮物', role:'Rabbit 小兔子',
    en:'Thank you, Badger!',
    zh:'謝謝你,老獾!'},
+
+  {art:'together',t:'Ending', s:'結尾:全體一起 All together', role:'ALL 全體（大聲溫暖）',
+   en:'We remember you. We remember your love.',
+   zh:'我們會記得你,也會記得你的愛。'},
+
+  {art:'together',t:'Ending Song', s:'結尾合唱', role:'🎵 全體合唱',
+   en:'Count on Me — Bruno Mars',
+   zh:'課堂播放音樂帶唱(歌詞請見原曲)。'},
 ];
 
 /* ---------- 邏輯 ---------- */
@@ -285,7 +329,8 @@ function show(n){
     p.role.indexOf('Badger') === 0 ? '#B85042' :
     p.role.indexOf('Fox') === 0 ? '#C08A3E' :
     p.role.indexOf('Frog') === 0 ? '#5E8B6F' :
-    p.role.indexOf('Rabbit') === 0 ? '#9C6B4F' : '#5C3A2E';
+    p.role.indexOf('Rabbit') === 0 ? '#9C6B4F' :
+    p.role.indexOf('ALL') === 0 ? '#2F3C7E' : '#5C3A2E';
   document.getElementById('lineEn').textContent = p.en;
   document.getElementById('lineZh').textContent = p.zh;
   document.getElementById('counter').textContent = (i + 1) + ' / ' + pages.length;

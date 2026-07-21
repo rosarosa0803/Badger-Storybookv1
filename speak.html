@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gift of Badger《獾的禮物》朗讀小幫手</title>
+<style>
+  :root{
+    --terra:#B85042; --brown:#5C3A2E; --gold:#C98B2E; --sage:#5E8B6F; --rose:#9C6B4F;
+    --navy:#2F3C7E; --teal:#2C7A8C;
+    --sand:#F3E9D6; --peach:#F7E3D8; --cream:#FBF8F1;
+    --ink:#2A2A28; --muted:#8A7A6E; --ok:#3E8E5A; --bad:#C9483F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+       background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+  header{background:var(--brown);color:#fff;padding:14px 22px}
+  header h1{font-size:1.2rem}
+  header .en{font-size:.82rem;color:#E7C88A;font-style:italic}
+
+  .tabs{display:flex;background:#6E4A3A;padding:0 14px;gap:6px;flex-wrap:wrap}
+  .tabs button{background:transparent;color:#EBDCCB;border:0;padding:14px 22px;font-size:1rem;
+    font-family:inherit;font-weight:700;cursor:pointer;border-radius:10px 10px 0 0}
+  .tabs button.on{background:var(--cream);color:var(--brown)}
+  .tabs button:hover:not(.on){background:rgba(255,255,255,.12);color:#fff}
+
+  main{flex:1;padding:24px;max-width:1150px;width:100%;margin:0 auto}
+  .page{display:none} .page.on{display:block}
+
+  .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 3px 14px rgba(150,130,120,.15);margin-bottom:16px}
+  h2{font-size:1.3rem;color:var(--brown);margin-bottom:12px}
+  label{font-size:.9rem;color:var(--muted);display:block;margin-bottom:6px;font-weight:700}
+
+  /* 角色表 */
+  .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cast div{background:#fff;border-radius:13px;padding:14px 16px;box-shadow:0 2px 9px rgba(150,130,120,.13)}
+  .cast b{font-size:1.15rem;display:block}
+  .cast i{font-style:normal;font-size:.9rem;color:var(--muted)}
+
+  textarea{width:100%;min-height:170px;font-size:1.9rem;line-height:1.5;padding:18px;
+    border:2px solid #E4D9CE;border-radius:12px;font-family:inherit;resize:vertical;color:var(--ink)}
+  textarea:focus{outline:0;border-color:var(--terra)}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  select,input[type=range]{font-family:inherit;font-size:1rem;padding:9px;border:2px solid #E4D9CE;border-radius:9px;background:#fff}
+  input[type=range]{padding:0;width:190px}
+
+  button.act{border:0;border-radius:30px;padding:16px 30px;font-size:1.1rem;font-weight:800;
+    color:#fff;cursor:pointer;font-family:inherit}
+  .b-speak{background:var(--teal)} .b-stop{background:#8A7A6E} .b-mic{background:var(--terra)}
+  .b-demo{background:var(--gold)} .b-next{background:var(--brown)}
+  button.act:disabled{background:#DCD3C9;cursor:default}
+  button.act:hover:not(:disabled){filter:brightness(1.09)}
+
+  /* 跟讀 */
+  .target{font-size:2.4rem;font-weight:800;line-height:1.35;margin:6px 0 10px}
+  .target span{padding:2px 3px;border-radius:5px}
+  .zh{font-size:1.05rem;color:var(--muted);margin-bottom:6px}
+  .heard{font-size:1.15rem;background:var(--peach);border-radius:10px;padding:14px 16px;margin-top:14px;min-height:54px}
+  .score{font-size:3.2rem;font-weight:800;line-height:1}
+  .w-ok{background:#D7EFDF;color:var(--ok)} .w-bad{background:#F8DAD6;color:var(--bad)}
+  .pill{display:inline-block;background:var(--brown);color:#fff;border-radius:20px;padding:5px 14px;font-size:.85rem;font-weight:700}
+
+  /* 劇本 */
+  .scene-h{font-size:1.25rem;font-weight:800;color:var(--terra);margin:22px 0 12px;
+    border-bottom:2px dashed #E4D9CE;padding-bottom:8px}
+  .line{background:#fff;border-radius:13px;padding:15px 18px;cursor:pointer;margin-bottom:10px;
+    box-shadow:0 2px 9px rgba(150,130,120,.13);display:flex;gap:14px;align-items:center;transition:.15s}
+  .line:hover{background:var(--sand);transform:translateY(-2px)}
+  .role-tag{flex:0 0 132px;font-weight:800;font-size:.95rem;line-height:1.3}
+  .role-tag small{display:block;font-size:.74rem;color:var(--muted);font-weight:700}
+  .line b{font-size:1.28rem;display:block;color:var(--ink)}
+  .line i{font-style:normal;font-size:.92rem;color:var(--muted)}
+  .play{flex:0 0 40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .act-note{font-size:.8rem;color:var(--terra);font-weight:700}
+  .song{background:var(--sand);border-radius:14px;padding:20px;text-align:center;margin-top:16px}
+  .song b{font-size:1.3rem;color:var(--brown)}
+  .warn{background:#FFF3CD;border-radius:11px;padding:13px 16px;font-size:.92rem;color:#6B5518;margin-bottom:14px}
+  @media(max-width:820px){ .target{font-size:1.6rem} textarea{font-size:1.3rem}
+    .line{flex-wrap:wrap} .role-tag{flex:1 0 100%} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Gift of Badger《獾的禮物》</h1>
+  <div class="en">朗讀小幫手 · Read Aloud Helper — 角色表 · 劇本朗讀 · 跟讀練習</div>
+</header>
+
+<div class="tabs">
+  <button class="on" onclick="tab(0,this)">① 劇本朗讀</button>
+  <button onclick="tab(1,this)">② 跟讀練習</button>
+  <button onclick="tab(2,this)">③ 自由輸入</button>
+</div>
+
+<main>
+
+  <!-- ========== 1 劇本 ========== -->
+  <section class="page on">
+    <div class="card">
+      <h2>Characters 角色表</h2>
+      <div class="cast" id="cast"></div>
+      <p style="margin-top:14px;font-size:.9rem;color:var(--muted)">點任何一句台詞就會念出英文。ALL = 全體一起說。</p>
+      <div class="row" style="margin-top:16px;align-items:center">
+        <div>
+          <label>朗讀速度 Speed:<b id="rateShow" style="color:var(--terra)">0.65 慢</b></label>
+          <input type="range" id="mainRate" min="0.4" max="1.0" step="0.05" value="0.65"
+                 style="width:280px" oninput="setRate(this.value)">
+        </div>
+        <div style="font-size:.85rem;color:var(--muted);padding-bottom:8px">
+          往左更慢,適合低年級跟讀;往右接近正常語速。
+        </div>
+      </div>
+    </div>
+    <div id="script"></div>
+  </section>
+
+  <!-- ========== 2 跟讀練習 ========== -->
+  <section class="page">
+    <div class="warn" id="srWarn" style="display:none">
+      這台裝置的瀏覽器不支援語音辨識,「我來說」無法使用。請改用 <b>Chrome</b> 或 <b>Edge</b>(需連網、允許麥克風)。示範朗讀仍可正常使用。
+    </div>
+    <div class="card">
+      <span class="pill" id="qIdx">第 1 句</span>
+      <div class="target" id="target"></div>
+      <div class="zh" id="targetZh"></div>
+      <div class="row">
+        <button class="act b-demo" onclick="demo()">🔊 示範朗讀</button>
+        <button class="act b-mic" id="micBtn" onclick="listen()">🎤 我來說</button>
+        <button class="act b-next" onclick="nextQ()">下一句 →</button>
+      </div>
+      <div class="heard" id="heard">按「我來說」之後,你說的話會顯示在這裡。</div>
+    </div>
+    <div class="card" style="display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+      <div>
+        <div class="score" id="score">—</div>
+        <small style="color:var(--muted)">相似度 Match</small>
+      </div>
+      <div style="flex:1;min-width:230px">
+        <div style="font-weight:700;margin-bottom:6px">對照結果</div>
+        <div id="compare" style="font-size:1.25rem;line-height:1.6">綠色=念對了,紅色=可以再練練。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3 自由輸入 ========== -->
+  <section class="page">
+    <div class="card">
+      <h2>輸入任何文字,馬上念出來</h2>
+      <textarea id="txt" placeholder="在這裡打字或貼上句子……">Thank you, Badger!</textarea>
+      <div class="row">
+        <div>
+          <label>語言 Language</label>
+          <select id="lang" onchange="fillVoices()">
+            <option value="en-US">English 英文</option>
+            <option value="zh-TW">中文(台灣)</option>
+          </select>
+        </div>
+        <div>
+          <label>聲音 Voice</label>
+          <select id="voice"></select>
+        </div>
+        <div>
+          <label>語速 Speed:<span id="rateVal">0.65</span></label>
+          <input type="range" id="rate" min="0.4" max="1.2" step="0.05" value="0.65"
+                 oninput="document.getElementById('rateVal').textContent=this.value">
+        </div>
+      </div>
+      <div class="row">
+        <button class="act b-speak" onclick="speakBox()">▶ 朗讀 Speak</button>
+        <button class="act b-stop" onclick="stopAll()">■ 停止 Stop</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------------- 劇本資料 ---------------- */
+/* 每個角色:一種顏色 + 一種語調(pitch 音高、rm 語速倍率、vol 音量) */
+const ROLE = {
+  "Narrator": {zh:"土撥鼠 說書人", color:"#5C3A2E", pitch:1.00, rm:0.95, vol:1.0, tone:"沉穩說故事"},
+  "Badger":   {zh:"老獾",         color:"#B85042", pitch:0.70, rm:0.85, vol:1.0, tone:"低沉溫柔"},
+  "Fox":      {zh:"狐狸",         color:"#C98B2E", pitch:1.10, rm:1.00, vol:1.0, tone:"認真有精神"},
+  "Frog":     {zh:"青蛙",         color:"#5E8B6F", pitch:1.45, rm:1.12, vol:1.0, tone:"活潑輕快"},
+  "Rabbit":   {zh:"小兔子",       color:"#9C6B4F", pitch:1.30, rm:0.92, vol:0.9, tone:"輕柔害羞"},
+  "ALL":      {zh:"全體一起",     color:"#2F3C7E", pitch:1.05, rm:0.95, vol:1.0, tone:"齊聲響亮"}
+};
+
+/* 若系統有多種英文語音,自動分配給不同角色,音色差更明顯 */
+function assignVoices(){
+  const en = voices.filter(v => v.lang.toLowerCase().indexOf('en') === 0);
+  if(!en.length) return;
+  const keys = Object.keys(ROLE);
+  keys.forEach((k, i) => { ROLE[k].voice = en[i % en.length]; });
+}
+
+/* 依角色的語調朗讀 */
+function sayRole(text, roleKey){
+  if(!('speechSynthesis' in window)){ alert('這個瀏覽器不支援朗讀,請改用 Chrome、Edge 或 Safari。'); return; }
+  const r = ROLE[roleKey] || ROLE["Narrator"];
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang   = 'en-US';
+  u.rate   = Math.min(1.5, Math.max(0.3, RATE * r.rm));
+  u.pitch  = r.pitch;
+  u.volume = r.vol;
+  if(r.voice) u.voice = r.voice;
+  speechSynthesis.speak(u);
+}
+
+const SCRIPT = [
+  {scene:"🌳 Scene 1 — Wise Old Badger　第一幕:智慧的老獾", lines:[
+    ["Narrator","Long ago, in a green forest, there lived a kind old Badger.","很久以前,在一片綠色的森林裡,住著一隻善良的老獾。",""],
+    ["Narrator","Badger was old and very wise.","老獾年紀大了,而且很有智慧。",""],
+    ["ALL","Everyone loved him.","大家都愛他。","動作:比大愛心 ❤"],
+    ["Fox","Badger, can you teach me to tie a tie?","老獾,你可以教我繫領帶嗎?",""],
+    ["Badger","Of course, Fox. Look—","當然可以,狐狸。看——",""],
+    ["ALL","over, under, and through.","繞過去、穿下面、再拉出來。","動作:手比繫領帶"],
+    ["Frog","Badger, teach me to skate!","老獾,教我溜冰!",""],
+    ["Badger","Slowly, Frog.","慢慢來,青蛙。",""],
+    ["ALL","One foot, then the other.","先一隻腳,再換另一隻。","動作:左右踏步"],
+    ["Rabbit","Badger, can we bake cookies?","老獾,我們可以烤餅乾嗎?",""],
+    ["Badger","Yes, little Rabbit.","好啊,小兔子。",""],
+    ["ALL","Let's bake together.","我們一起烤。","動作:手比攪拌"]
+  ]},
+  {scene:"🌸 Scene 2 — A Gentle Goodbye　第二幕:溫柔的離別", lines:[
+    ["Narrator","One day, Badger felt very tired.","有一天,老獾覺得很累。",""],
+    ["Badger","My friends, don't be sad. I will always be in your hearts.","朋友們,別難過。我會一直在你們心裡。",""],
+    ["Narrator","That night, Badger went down the Long Tunnel,","那天晚上,老獾走進了長長的隧道。",""],
+    ["ALL","far, far away.","去了很遠、很遠的地方。","放慢、放輕"],
+    ["Fox","I miss Badger.","我想念老獾。",""],
+    ["Frog","I miss him, too.","我也想念他。",""],
+    ["Rabbit","The forest is so quiet now.","森林現在好安靜。",""]
+  ]},
+  {scene:"🌼 Scene 3 — Gifts in Spring　第三幕:春天的禮物", lines:[
+    ["Narrator","Then spring came. The friends sat together and shared their stories.","後來春天來了。朋友們坐在一起,分享他們的故事。",""],
+    ["Fox","Badger taught me to tie a tie.","老獾教我繫領帶。",""],
+    ["Frog","Badger taught me to skate.","老獾教我溜冰。",""],
+    ["Rabbit","Badger taught me to bake cookies.","老獾教我烤餅乾。",""],
+    ["Narrator","These skills were Badger's gifts.","這些本領,就是老獾留下的禮物。",""],
+    ["Fox","Badger is gone,","老獾離開了,",""],
+    ["Frog","but his gifts stay with us.","但他留下的禮物會一直陪伴著我們。",""],
+    ["Rabbit","Thank you, Badger!","謝謝你,老獾!",""],
+    ["ALL","We remember you. We remember your love.","我們會記得你,也會記得你的愛。","大聲、溫暖"]
+  ]}
+];
+
+/* ---------------- 分頁 ---------------- */
+const pages = document.querySelectorAll('.page');
+const tabBtns = document.querySelectorAll('.tabs button');
+function tab(n, el){
+  pages.forEach((p,k)=>p.classList.toggle('on', k===n));
+  tabBtns.forEach(b=>b.classList.remove('on')); el.classList.add('on');
+  stopAll();
+}
+
+/* ---------------- 朗讀 TTS ---------------- */
+let voices = [];
+function loadVoices(){
+  voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  fillVoices();
+  if(typeof assignVoices === 'function') assignVoices();
+}
+function fillVoices(){
+  const sel = document.getElementById('voice'); if(!sel) return;
+  const lang = document.getElementById('lang').value.slice(0,2);
+  const list = voices.filter(v => v.lang.toLowerCase().indexOf(lang) === 0);
+  sel.innerHTML = '';
+  (list.length ? list : voices).forEach(v=>{
+    const o = document.createElement('option');
+    o.value = v.name; o.textContent = v.name + ' (' + v.lang + ')';
+    sel.appendChild(o);
+  });
+  if(!sel.options.length) sel.innerHTML = '<option>系統預設</option>';
+}
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+/* 全域朗讀速度(劇本頁與跟讀練習共用) */
+let RATE = 0.65;
+function setRate(v){
+  RATE = parseFloat(v);
+  const label = RATE <= 0.55 ? ' 很慢' : RATE <= 0.75 ? ' 慢' : RATE <= 0.9 ? ' 適中' : ' 正常';
+  const el = document.getElementById('rateShow');
+  if(el) el.textContent = RATE.toFixed(2) + label;
+}
+
+function say(text, lang, rate){
+  if(!('speechSynthesis' in window)){ alert('這個瀏覽器不支援朗讀,請改用 Chrome、Edge 或 Safari。'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang || 'en-US';
+  u.rate = rate || RATE;
+  const sel = document.getElementById('voice');
+  const v = voices.find(x => x.name === (sel ? sel.value : ''));
+  if(v && v.lang.slice(0,2) === (lang||'en').slice(0,2)) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function speakBox(){
+  const t = document.getElementById('txt').value.trim(); if(!t) return;
+  say(t, document.getElementById('lang').value, parseFloat(document.getElementById('rate').value));
+}
+function stopAll(){ if(window.speechSynthesis) speechSynthesis.cancel(); stopMic(); }
+
+/* ---------------- 劇本頁 ---------------- */
+function drawScript(){
+  const box = document.getElementById('script');
+  box.innerHTML = '';
+  SCRIPT.forEach(sc => {
+    const h = document.createElement('div');
+    h.className = 'scene-h'; h.textContent = sc.scene;
+    box.appendChild(h);
+    sc.lines.forEach(l => {
+      const r = ROLE[l[0]];
+      const d = document.createElement('div');
+      d.className = 'line';
+      d.innerHTML =
+        '<div class="role-tag" style="color:' + r.color + '">' + l[0] +
+        '<small>' + r.zh + '</small></div>' +
+        '<div style="flex:1"><b>' + l[1] + '</b><i>' + l[2] + '</i>' +
+        (l[3] ? '<div class="act-note">' + l[3] + '</div>' : '') + '</div>' +
+        '<div class="play">▶</div>';
+      d.onclick = () => sayRole(l[1], l[0]);
+      box.appendChild(d);
+    });
+  });
+  const s = document.createElement('div');
+  s.className = 'song';
+  s.innerHTML = '<b>🎵 Ending Song 結尾合唱</b><div style="margin-top:8px;color:var(--muted)">' +
+    '全體合唱《Count on Me》— Bruno Mars<br>(課堂播放音樂帶唱,歌詞請見原曲)</div>';
+  box.appendChild(s);
+}
+
+/* ---------------- 跟讀練習 ---------------- */
+const drill = [];
+SCRIPT.forEach(sc => sc.lines.forEach(l => drill.push([l[1], l[2], l[0]])));
+let qi = 0;
+function showQ(){
+  const q = drill[qi];
+  document.getElementById('qIdx').textContent = q[2] + ' — 第 ' + (qi+1) + ' 句 / 共 ' + drill.length;
+  document.getElementById('target').textContent = q[0];
+  document.getElementById('targetZh').textContent = q[1];
+  document.getElementById('heard').textContent = '按「我來說」之後,你說的話會顯示在這裡。';
+  document.getElementById('score').textContent = '—';
+  document.getElementById('compare').innerHTML = '綠色=念對了,紅色=可以再練練。';
+}
+function nextQ(){ qi = (qi + 1) % drill.length; showQ(); stopAll(); }
+function demo(){ sayRole(drill[qi][0], drill[qi][2]); }
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+if(!SR) document.getElementById('srWarn').style.display = 'block';
+
+function listen(){
+  if(!SR){ alert('這個瀏覽器不支援語音辨識,請改用 Chrome 或 Edge。'); return; }
+  if(listening){ stopMic(); return; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  rec = new SR();
+  rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
+  listening = true;
+  document.getElementById('micBtn').textContent = '● 錄音中…點我停止';
+  document.getElementById('heard').textContent = '請開始念……';
+  rec.onresult = e => {
+    let s = '';
+    for(let i = e.resultIndex; i < e.results.length; i++) s += e.results[i][0].transcript;
+    document.getElementById('heard').textContent = '你說的:' + s;
+    if(e.results[e.results.length-1].isFinal) grade(s);
+  };
+  rec.onerror = e => {
+    document.getElementById('heard').textContent =
+      (e.error === 'not-allowed') ? '沒有麥克風權限,請在網址列允許麥克風。' : '辨識發生問題(' + e.error + '),請再試一次。';
+    stopMic();
+  };
+  rec.onend = () => stopMic();
+  try{ rec.start(); }catch(err){ stopMic(); }
+}
+function stopMic(){
+  listening = false;
+  const b = document.getElementById('micBtn');
+  if(b) b.textContent = '🎤 我來說';
+  if(rec){ try{ rec.stop(); }catch(e){} rec = null; }
+}
+function norm(s){ return s.toLowerCase().replace(/[.,!?;:"'’—]/g,' ').split(/\s+/).filter(Boolean); }
+function grade(said){
+  const target = norm(drill[qi][0]), heard = norm(said);
+  let hit = 0, html = '';
+  const pool = heard.slice();
+  target.forEach(w => {
+    const k = pool.indexOf(w);
+    if(k > -1){ hit++; pool.splice(k,1); html += '<span class="w-ok">' + w + '</span> '; }
+    else html += '<span class="w-bad">' + w + '</span> ';
+  });
+  const pct = target.length ? Math.round(hit / target.length * 100) : 0;
+  const sc = document.getElementById('score');
+  sc.textContent = pct + '%';
+  sc.style.color = pct >= 80 ? 'var(--ok)' : (pct >= 50 ? 'var(--gold)' : 'var(--bad)');
+  document.getElementById('compare').innerHTML = html +
+    '<div style="font-size:.95rem;color:var(--muted);margin-top:10px">' +
+    (pct >= 80 ? '很棒!發音很清楚 👍' : pct >= 50 ? '不錯,再念一次會更好。' : '再聽一次示範,慢慢念。') + '</div>';
+}
+
+/* ---------------- 角色表(顏色 + 語調 + 試聽) ---------------- */
+const CAST = [
+  ["Badger",  "Badger",         "老獾 · 溫柔的長輩",   "Yes, little Rabbit."],
+  ["Narrator","Mole (Narrator)","土撥鼠 · 說書人",     "Long ago, there lived a kind old Badger."],
+  ["Fox",     "Fox",            "狐狸 · 學會繫領帶",   "Badger taught me to tie a tie."],
+  ["Frog",    "Frog",           "青蛙 · 學會溜冰",     "Badger, teach me to skate!"],
+  ["Rabbit",  "Rabbit",         "小兔子 · 學會烤餅乾", "Badger, can we bake cookies?"],
+  ["ALL",     "ALL",            "全體一起說",          "We remember you."]
+];
+function drawCast(){
+  const box = document.getElementById('cast');
+  box.innerHTML = '';
+  CAST.forEach(c => {
+    const r = ROLE[c[0]];
+    const d = document.createElement('div');
+    d.style.borderLeft = '7px solid ' + r.color;
+    d.innerHTML =
+      '<b style="color:' + r.color + '">' + c[1] + '</b>' +
+      '<i>' + c[2] + '</i>' +
+      '<div style="margin-top:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">' +
+        '<span style="font-size:.8rem;font-weight:800;color:' + r.color +
+        ';background:#F6F0E6;border-radius:12px;padding:3px 11px">🔈 ' + r.tone + '</span>' +
+        '<button style="border:0;background:' + r.color + ';color:#fff;border-radius:14px;' +
+        'padding:5px 13px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit">試聽</button>' +
+      '</div>';
+    d.querySelector('button').onclick = () => sayRole(c[3], c[0]);
+    box.appendChild(d);
+  });
+}
+
+/* 初始化 */
+drawCast(); drawScript(); showQ();
+</script>
+</body>
+</html>
